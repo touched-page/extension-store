@@ -4,9 +4,9 @@
 
 **Community declarative site-rules registry for [`touched-page/extension`](https://github.com/touched-page/extension) — zero remote JavaScript, 10-line PR to add any media site.**
 
-[![Validate Registry](https://github.com/touched-page/extension-store/actions/workflows/validate.yml/badge.svg)](https://github.com/touched-page/extension-store/actions/workflows/validate.yml) [![Protocol](https://img.shields.io/badge/protocol-site--rules%2Fv1-2563EB)](https://touched-page.github.io/guide/extension) [![License: MIT](https://img.shields.io/badge/license-MIT-3B82F6)](./LICENSE) [![Docs](https://img.shields.io/badge/docs-touched--page.github.io-0F172A)](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr)
+[![Validate Registry](https://github.com/touched-page/extension-store/actions/workflows/validate.yml/badge.svg)](https://github.com/touched-page/extension-store/actions/workflows/validate.yml) [![Protocol](https://img.shields.io/badge/protocol-site--rules%2Fv1-2563EB)](https://touched-page.github.io/guide/extension) [![Rule Validator](https://img.shields.io/badge/validator-Try%20in%20Browser-059669)](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) [![License: MIT](https://img.shields.io/badge/license-MIT-3B82F6)](./LICENSE)
 
-English | [简体中文](./README.zh-CN.md) | [Rule Authoring Guide](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr)
+English | [简体中文](./README.zh-CN.md) | [Interactive Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) | [PR Guide](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) | [Architecture](https://touched-page.github.io/guide/architecture)
 
 </div>
 
@@ -14,7 +14,7 @@ English | [简体中文](./README.zh-CN.md) | [Rule Authoring Guide](https://tou
 
 ## Why `extension-store` Exists
 
-Cultural niches span hundreds of regional book archives, indie game stores, anime trackers, vinyl catalogs, and podcast directories—no core team should gatekeep which sites work with your Personal Media Library. `extension-store` decouples site coverage from extension releases: anyone can publish a declarative JSON pack and make it 1-click installable across `touched.page` and `touched-node`.
+Regional book archives, indie game stores, anime trackers, vinyl catalogs, and podcast directories number in the hundreds—no single team should decide which sites work with your Personal Media Library. `extension-store` decouples site coverage from extension releases: publish a pure declarative JSON pack once and every `touched.page` and `touched-node` user can install it in one click.
 
 ## Validation & Distribution Pipeline
 
@@ -39,11 +39,11 @@ flowchart LR
 | **ReDoS protection** | Max `200`-char regexes; rejects nested quantifiers, backreferences, and overlapping repeated alternations |
 | **Safe JSON-LD paths** | Dot-paths only; forbids `__proto__`, `prototype`, and `constructor` |
 
-## 4-Step PR Guide (Add Your Rule Pack in 10 Minutes)
+## 4-Step PR Guide (Test in Browser -> Open PR in 2 Minutes)
 
-1. **Author & test locally**: Write a `touched.page/site-rules/v1` JSON pack ([spec](https://touched-page.github.io/guide/extension)), import it in the extension **Site Rules** panel, and verify with **Test current page**.
-2. **Host on GitHub**: Push the JSON pack to a public GitHub repo and copy its `https://raw.githubusercontent.com/...` URL.
-3. **Add one entry to [`registry.json`](./registry.json)**:
+1. **Check the pack in your browser**: Use the [Rule Pack Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) to check the JSON, test a sample URL, and copy a draft `registry.json` entry. CI still checks the hosted pack.
+2. **Host the JSON pack**: Push your `touched.page/site-rules/v1` pack to a public GitHub repo and copy its `https://raw.githubusercontent.com/...` URL.
+3. **Append your entry to [`registry.json`](./registry.json)**:
 
 ```json
 {
@@ -65,20 +65,20 @@ flowchart LR
 
 ```bash
 node scripts/validate-registry.mjs
-# Or schema-only without network fetch:
+# Schema-only without network fetch:
 node scripts/validate-registry.mjs --offline
 ```
 
 ## Ecosystem
 
-| Repository | Role | Docs |
+| Repository | Role | Docs & Tools |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog & open-protocol node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) |
-| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend & Embeds](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension & 12-site starter rule pack | [Extension Guide](https://touched-page.github.io/guide/extension) |
-| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated security validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android WebView thin-shell with `ACTION_SEND` share capture & zero-CORS native bridge | [Android Shell](https://touched-page.github.io/guide/android) |
-| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official website, manifesto, `touched.json v1` open protocol & bilingual developer docs | [Live Docs](https://touched-page.github.io/) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog & open-protocol node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension & 12-site starter rule pack | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
+| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android WebView thin-shell with `ACTION_SEND` share capture & zero-CORS bridge | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, manifesto, Open-Core architecture, `touched.json v1` playground & rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
 
 ## Contributing & License
 

@@ -1,8 +1,10 @@
 # Contributing to touched-page / extension-store
 
-Thanks for taking an interest in **`touched-page/extension-store`**! Every public repository in the `touched.page` Open-Core ecosystem is MIT-licensed and built for clean, small, high-leverage pull requests.
+For `touched-page/extension-store`, keep each PR to one change and include the checks you ran.
 
-- Full Co-Creation Guide: [English](https://touched-page.github.io/guide/contributing) | [简体中文](https://touched-page.github.io/zh/guide/contributing)
+- Co-Creation Guide: [English](https://touched-page.github.io/guide/contributing) | [简体中文](https://touched-page.github.io/zh/guide/contributing)
+- Architecture & Open-Core Boundaries: [English](https://touched-page.github.io/guide/architecture) | [简体中文](https://touched-page.github.io/zh/guide/architecture)
+- Interactive Browser Tools: [Protocol Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) · [Rule Pack Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator)
 - Repository Docs: [English](https://touched-page.github.io/guide/extension) | [简体中文](https://touched-page.github.io/zh/guide/extension)
 
 ## Local Verification Before Opening a PR
@@ -23,4 +25,4 @@ node scripts/validate-registry.mjs --offline
 
 ## Reporting Security Issues
 
-Please avoid filing public issues for exploitable vulnerabilities. Report security details via the contact address listed at `https://touched.page/guidelines`.
+Do not open public issues for exploitable vulnerabilities. Report security details via the contact address listed at `https://touched.page/guidelines`.
