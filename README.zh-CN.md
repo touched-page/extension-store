@@ -1,0 +1,85 @@
+<div align="center">
+
+# touched-page / extension-store
+
+**[touched-page/extension](https://github.com/touched-page/extension) 官方社区声明式站点规则商店——零远程 JavaScript，10 行 PR 为任意书影音游站点加上一键收录。**
+
+[![Validate Registry](https://github.com/touched-page/extension-store/actions/workflows/validate.yml/badge.svg)](https://github.com/touched-page/extension-store/actions/workflows/validate.yml) [![Protocol](https://img.shields.io/badge/protocol-site--rules%2Fv1-2563EB)](https://touched-page.github.io/guide/extension) [![License: MIT](https://img.shields.io/badge/license-MIT-3B82F6)](./LICENSE) [![Docs](https://img.shields.io/badge/docs-touched--page.github.io-0F172A)](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr)
+
+[English](./README.md) | 简体中文 | [规则编写与提交流程](https://touched-page.github.io/zh/guide/extension#%E6%8F%90%E4%BA%A4%E4%BD%A0%E7%9A%84%E7%AB%99%E7%82%B9%E8%A7%84%E5%88%99)
+
+</div>
+
+---
+
+## 为什么做 `extension-store`
+
+全世界的垂直书站、影迷站、独立游戏库、黑胶目录与播客站成百上千，任何核心团队都不该垄断「哪些网站能被一键收录」。`extension-store` 将站点适配与扩展发版彻底解耦：任何人都可以用一份纯声明式 JSON 规则包，为全网 `touched.page` 与 `touched-node` 用户提供一键安装支持。
+
+## 校验与分发流程
+
+```mermaid
+flowchart LR
+  Author["社区贡献者 PR (registry.json 追加 10 行)"] --> CI["GitHub Actions: validate-registry.mjs"]
+  CI -- "Schema + ReDoS + 512KB + 零 JS 安全校验" --> Reg["main 分支 registry.json"]
+  Reg --> Ext["touched-page/extension 内置社区规则商店"]
+  Ext -- "一键安装更新" --> Users["touched.page 与 touched-node 全体用户"]
+```
+
+## 安全保障（每个 PR 自动强制校验）
+
+`scripts/validate-registry.mjs` 会自动拉取 [`registry.json`](./registry.json) 中每条记录的远程 `packUrl` 并执行以下硬性检查：
+
+| 安全边界 | 强制限制 |
+| --- | --- |
+| **零远程代码** | 仅允许纯声明式 JSON（`touched.page/site-rules/v1`），拦截 `<script>`、`javascript:`、`eval(`、`new Function` |
+| **体积上限** | 单包 UTF-8 体积不超过 `512 KB`（`524,288` 字节） |
+| **规则数量** | 单包 `1`–`100` 条规则，单条规则最多 `20` 个明确主机名 |
+| **显式域名** | 禁止 `<all_urls>` 与裸 `*` 通配符 |
+| **防 ReDoS 正则** | 单条正则不超过 `200` 字符，拦截嵌套量词、反向引用与重叠分支回溯 |
+| **安全 JSON-LD 路径** | 仅支持安全点路径，禁止 `__proto__`、`prototype`、`constructor` |
+
+## 4 步提交社区规则包（10 分钟完成）
+
+1. **本地编写与实测**：按 `touched.page/site-rules/v1` 规范（[文档](https://touched-page.github.io/zh/guide/extension)）写好 JSON，在扩展「站点规则」面板导入并用 **测试当前页** 验证提取字段。
+2. **托管到公开仓库**：推送到你的公开 GitHub 仓库并复制 `https://raw.githubusercontent.com/...` Raw 链接。
+3. **在 [`registry.json`](./registry.json) 的 `packs` 中追加一条记录**：
+
+```json
+{
+  "id": "my-community-pack",
+  "name": "我的站点规则包",
+  "description": "支持站点 A 与站点 B 的一键作品收录。",
+  "author": "your-github-handle",
+  "repository": "https://github.com/you/your-rules-repo",
+  "packUrl": "https://raw.githubusercontent.com/you/your-rules-repo/main/rules.json",
+  "sites": ["Site A", "Site B"],
+  "categories": ["book", "game"],
+  "tags": ["community"],
+  "license": "MIT",
+  "version": "1.0.0"
+}
+```
+
+4. **本地跑通校验后发起 PR**：
+
+```bash
+node scripts/validate-registry.mjs
+# 离线仅校验 registry.json 结构：
+node scripts/validate-registry.mjs --offline
+```
+
+## 开源生态矩阵
+
+| 仓库 | 定位 | 文档 |
+| --- | --- | --- |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | 单人自建个人媒体库、博客与开放协议节点（Docker + 嵌入式 PGlite / PostgreSQL） | [自建部署](https://touched-page.github.io/zh/guide/self-hosting) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | 零数据库 Vercel 独立前端模板与 `<touched-work-card>` 独立嵌入卡片 | [前端与卡片](https://touched-page.github.io/zh/guide/frontend) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge（Manifest V3）一键收录扩展与 12 站点官方声明式规则包 | [扩展指南](https://touched-page.github.io/zh/guide/extension) |
+| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | 社区声明式站点规则商店注册表（`registry.json` + 自动化安全校验） | [提交规则 PR](https://touched-page.github.io/zh/guide/extension#%E6%8F%90%E4%BA%A4%E4%BD%A0%E7%9A%84%E7%AB%99%E7%82%B9%E8%A7%84%E5%88%99) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | 轻量级 Android WebView 薄壳客户端（系统分享直收 + 端侧零跨域桥接） | [Android 客户端](https://touched-page.github.io/zh/guide/android) |
+| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | 官方网站、产品理念、`touched.json v1` 开放协议与双语开发文档 | [在线中文文档](https://touched-page.github.io/zh/) |
+
+## 参与共建与协议
+
+欢迎阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 或使用 **Site Rule Request** 模板提交想要支持的站点。本项目采用 [MIT License](./LICENSE) 开源。
