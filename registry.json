@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "packs": [
+    {
+      "id": "touched-community-starter",
+      "name": "Touched Community Starter",
+      "description": "Curated capture rules for Letterboxd, MyAnimeList, Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB, Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz.",
+      "author": "touched-page",
+      "repository": "https://github.com/touched-page/extension",
+      "packUrl": "https://raw.githubusercontent.com/touched-page/extension/main/rules/starter.json",
+      "sites": [
+        "Letterboxd",
+        "MyAnimeList",
+        "Goodreads",
+        "HowLongToBeat",
+        "TapTap",
+        "IGDB",
+        "Qidian",
+        "TMDB",
+        "Bilibili Bangumi",
+        "WeRead",
+        "RateYourMusic",
+        "MusicBrainz"
+      ],
+      "categories": [
+        "game",
+        "book",
+        "video",
+        "music"
+      ],
+      "tags": [
+        "official",
+        "starter",
+        "cross-media"
+      ],
+      "license": "MIT",
+      "version": "1.1.0"
+    }
+  ]
+}
