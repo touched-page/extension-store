@@ -10,6 +10,10 @@ const MAX_EXTRACTOR_STEPS = 12;
 const MAX_REGEX_LENGTH = 200;
 const VALID_CATEGORIES = new Set(["game", "book", "video", "music", "other"]);
 const VALID_EXTERNAL_ID_FROM = new Set(["path", "query", "selector", "meta"]);
+const VALID_BADGE_ICONS = new Set(["steam", "bangumi", "douban", "bilibili", "vndb", "tmdb", "qidian", "weread", "dlsite", "fanza", "spotify", "netease", "game", "film", "book", "music", "globe"]);
+const ALLOWED_BADGE_KEYS = new Set(["label", "bg", "fg", "icon"]);
+const BADGE_LABEL_RE = /^[A-Za-z0-9.+]{1,3}(?![\s\S])/;
+const BADGE_HEX_RE = /^#[0-9A-Fa-f]{6}(?![\s\S])/;
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,99}(?![\s\S])/i;
 const NS_RE = /^[a-z0-9][a-z0-9_-]{0,59}(?![\s\S])/i;
 const GITHUB_REPO_RE = /^https:\/\/github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]+)$/;
@@ -136,6 +140,29 @@ function validateSteps(steps, label, errors) {
   }
 }
 
+function validateBadge(badge, prefix, errors) {
+  if (badge === undefined) return;
+  if (!badge || typeof badge !== "object" || Array.isArray(badge)) {
+    errors.push(`${prefix}.badge: must be an object`);
+    return;
+  }
+  for (const key of Object.keys(badge)) {
+    if (!ALLOWED_BADGE_KEYS.has(key)) errors.push(`${prefix}.badge.${key}: unsupported badge key (remote icon URLs/SVG/HTML disallowed)`);
+  }
+  if (typeof badge.label !== "string" || !BADGE_LABEL_RE.test(badge.label)) {
+    errors.push(`${prefix}.badge.label: must match /^[A-Za-z0-9.+]{1,3}$/`);
+  }
+  if (typeof badge.bg !== "string" || !BADGE_HEX_RE.test(badge.bg)) {
+    errors.push(`${prefix}.badge.bg: must be a 6-digit hex color (#RRGGBB)`);
+  }
+  if (typeof badge.fg !== "string" || !BADGE_HEX_RE.test(badge.fg)) {
+    errors.push(`${prefix}.badge.fg: must be a 6-digit hex color (#RRGGBB)`);
+  }
+  if (badge.icon !== undefined && (typeof badge.icon !== "string" || !VALID_BADGE_ICONS.has(badge.icon))) {
+    errors.push(`${prefix}.badge.icon: must be an allowlisted built-in icon key`);
+  }
+}
+
 function validateRemoteRulePack(rawText, expectedId, errors) {
   const byteLength = Buffer.byteLength(rawText, "utf8");
   if (byteLength > MAX_PACK_BYTES) {
@@ -177,6 +204,7 @@ function validateRemoteRulePack(rawText, expectedId, errors) {
     if (rule.canonicalUrlTemplate !== undefined && !/^https?:\/\//.test(String(rule.canonicalUrlTemplate))) {
       errors.push(`${prefix}: canonicalUrlTemplate must start with http(s)://`);
     }
+    validateBadge(rule.badge, prefix, errors);
     if (!rule.externalId || !VALID_EXTERNAL_ID_FROM.has(rule.externalId.from)) {
       errors.push(`${prefix}: invalid externalId.from`);
     } else if (rule.externalId.pattern !== undefined) {
