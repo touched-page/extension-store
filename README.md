@@ -37,6 +37,7 @@ flowchart LR
 | **Rule budget** | `1` to `100` rules per pack, max `20` concrete hosts per rule |
 | **Explicit hosts** | Rejects `<all_urls>` and bare `*` wildcards |
 | **ReDoS protection** | Max `200`-char regexes; rejects nested quantifiers, backreferences, and overlapping repeated alternations |
+| **Safe declarative `badge`** | Optional `{ label, bg, fg, icon? }`: 1–3 ASCII chars, 6-digit hex colors, 17 allowlisted icon keys; rejects raw `<svg>`, HTML, URLs, and unknown keys |
 | **Safe JSON-LD paths** | Dot-paths only; forbids `__proto__`, `prototype`, and `constructor` |
 
 ## 4-Step PR Guide (Test in Browser -> Open PR in 2 Minutes)
@@ -73,12 +74,13 @@ node scripts/validate-registry.mjs --offline
 
 | Repository | Role | Docs & Tools |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog & open-protocol node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog, `/t/:id` topics & `/mcp` node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
 | [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension & 12-site starter rule pack | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
-| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension & `v1.2.0` 12-site starter rule pack with safe circular badges | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
+| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/badge/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
 | [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android WebView thin-shell with `ACTION_SEND` share capture & zero-CORS bridge | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
-| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, manifesto, Open-Core architecture, `touched.json v1` playground & rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
+| [`touched-page/mcp`](https://github.com/touched-page/mcp) | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) for Claude, Cursor & OpenCode | [MCP Guide](https://touched-page.github.io/guide/mcp) |
+| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
 
 ## Contributing & License
 
