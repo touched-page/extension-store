@@ -10,11 +10,17 @@ English | [简体中文](./README.zh-CN.md) | [Interactive Rule Validator](https
 
 </div>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/en/work-detail-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/en/work-detail-light.png" />
+  <img alt="Official Simple Icons (Steam, Bangumi) and geometric VN circular badges driven by site-rules/v1" src="https://touched-page.github.io/screenshots/en/work-detail-light.png" />
+</picture>
+
 ---
 
 ## Why `extension-store` Exists
 
-Regional book archives, indie game stores, anime trackers, vinyl catalogs, and podcast directories number in the hundreds—no single team should decide which sites work with your Personal Media Library. `extension-store` decouples site coverage from extension releases: publish a pure declarative JSON pack once and every `touched.page` and `touched-node` user can install it in one click.
+Regional book archives, indie game stores, anime trackers, vinyl catalogs, and podcast directories number in the hundreds—no single team should decide which sites work with your Personal Media Library. `extension-store` decouples site coverage from extension releases: publish a pure declarative JSON pack once and every `touched.page` and `touched-node` user can install it in one click, with its safe `badge` powering official Simple Icons vectors and bold geometric monograms (`VN`, `ES`, `DL`) across every work page and library stage.
 
 ## Validation & Distribution Pipeline
 
@@ -74,13 +80,14 @@ node scripts/validate-registry.mjs --offline
 
 | Repository | Role | Docs & Tools |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog, `/t/:id` topics & `/mcp` node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog, federated catalog search, `/t/:id` topics & `/mcp` node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
 | [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension & `v1.2.0` 12-site starter rule pack with safe circular badges | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension (`defaultVisibility: public`) & `v1.2.0` 12-site starter rule pack with safe circular badges | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
 | [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/badge/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android WebView thin-shell with `ACTION_SEND` share capture & zero-CORS bridge | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
-| [`touched-page/mcp`](https://github.com/touched-page/mcp) | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) for Claude, Cursor & OpenCode | [MCP Guide](https://touched-page.github.io/guide/mcp) |
-| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android thin-shell (`touched`) with `ACTION_SEND` share capture, zero-CORS bridge & native Soft-Nav mobile shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/mcp`](https://github.com/touched-page/mcp) | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) with 12 safe tools | [MCP Guide](https://touched-page.github.io/guide/mcp) |
+| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, founder manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
+| [`touched-page/.github`](https://github.com/touched-page/.github) | Organization profile, ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
 
 ## Contributing & License
 
