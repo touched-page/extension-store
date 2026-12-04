@@ -2,55 +2,33 @@
 
 # touched-page / extension-store
 
-**Community declarative site-rules registry for the optional [`touched-page/extension`](https://github.com/touched-page/extension) companion — zero remote JavaScript, 10-line PR to extend coverage beyond the 84 verified authoritative sources & `v1.2.0` 12-site / 14-rule starter pack.**
+Community directory of plain-JSON site capture rules for the [`touched.page` browser extension](https://github.com/touched-page/extension).
 
-[![Validate Registry](https://github.com/touched-page/extension-store/actions/workflows/validate.yml/badge.svg)](https://github.com/touched-page/extension-store/actions/workflows/validate.yml) [![Protocol](https://img.shields.io/badge/protocol-site--rules%2Fv1-2563EB)](https://touched-page.github.io/guide/extension) [![Rule Validator](https://img.shields.io/badge/validator-Try%20in%20Browser-059669)](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6)](./LICENSE)
+[![Validate Registry](https://github.com/touched-page/extension-store/actions/workflows/validate.yml/badge.svg)](https://github.com/touched-page/extension-store/actions/workflows/validate.yml) [![Rule Validator](https://img.shields.io/badge/validator-Try%20in%20Browser-059669)](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6)](./LICENSE)
 
-English | [简体中文](./README.zh-CN.md) | [Interactive Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) | [PR Guide](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) | [Architecture](https://touched-page.github.io/guide/architecture)
+English | [简体中文](./README.zh-CN.md) | [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) | [Submit a Rule](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr)
 
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/en/work-detail-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/en/work-detail-light.png" />
-  <img alt="Official Simple Icons (Steam, Bangumi) and geometric VN circular badges across 84 verified sources" src="https://touched-page.github.io/screenshots/en/work-detail-light.png" />
+  <img alt="Work page showing linked platform badges" src="https://touched-page.github.io/screenshots/en/work-detail-light.png" />
 </picture>
 
 ---
 
-## Why `extension-store` Exists
+## What This Repository Does
 
-Regional book archives, indie game stores, anime trackers, vinyl catalogs, and podcast directories number in the hundreds—no single team should decide which sites work with your Personal Media Library. While `/works/search` and `https://catalog.touched.page` already handle **84 verified authoritative sources** without installing an extension, `extension-store` lets the community expand 1-click capture and Cloudflare/login-walled browser extraction independently of extension releases: publish a pure declarative JSON pack once (complementing the official `v1.2.0` 12-site / 14-rule starter pack), and its safe `badge` powers official Simple Icons vectors and bold geometric monograms (`VN`, `ES`, `DL`) across every work page and library stage.
+- **Add any media site**: Support regional book archives, indie game stores, anime trackers, music catalogs, or podcast sites without waiting for an extension release.
+- **Plain JSON only**: Rule packs use CSS selectors, page metadata paths, and safe patterns—no remote JavaScript is ever allowed.
+- **Automated safety checks**: Every pull request is checked automatically for valid schema, file size, explicit hostnames, safe regex patterns, and safe platform badges.
+- **One-click install**: Once merged into [`registry.json`](./registry.json), every extension user can install your rule pack directly inside the extension.
 
-## Validation & Distribution Pipeline
+## Quick Start: Submit a Rule Pack (3 Steps)
 
-```mermaid
-flowchart LR
-  Author["Contributor PR (+10 lines in registry.json)"] --> CI["GitHub Actions: validate-registry.mjs"]
-  CI -- "Schema + ReDoS + 512KB + Zero-JS Check" --> Reg["registry.json on main"]
-  Reg --> Ext["touched-page/extension Built-in Rule Store"]
-  Ext -- "1-Click Install" --> Users["touched.page & touched-node Users"]
-```
-
-## Security Guarantees (Enforced Automatically on Every PR)
-
-`scripts/validate-registry.mjs` fetches every remote `packUrl` in [`registry.json`](./registry.json) and rejects unsafe packs before merge:
-
-| Guarantee | Enforced Limit |
-| --- | --- |
-| **Zero remote code** | Pure declarative JSON (`touched.page/site-rules/v1`); rejects `<script>`, `javascript:`, `eval(`, `new Function` |
-| **Payload size** | Max `512 KB` (`524,288` UTF-8 bytes) per pack |
-| **Rule budget** | `1` to `100` rules per pack, max `20` concrete hosts per rule |
-| **Explicit hosts** | Rejects `<all_urls>` and bare `*` wildcards |
-| **ReDoS protection** | Max `200`-char regexes; rejects nested quantifiers, backreferences, and overlapping repeated alternations |
-| **Safe declarative `badge`** | Optional `{ label, bg, fg, icon? }`: 1–3 ASCII chars, 6-digit hex colors, 17 allowlisted icon keys; rejects raw `<svg>`, HTML, URLs, and unknown keys |
-| **Safe JSON-LD paths** | Dot-paths only; forbids `__proto__`, `prototype`, and `constructor` |
-
-## 4-Step PR Guide (Test in Browser -> Open PR in 2 Minutes)
-
-1. **Check the pack in your browser**: Use the [Rule Pack Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) to check the JSON, test a sample URL, and copy a draft `registry.json` entry. CI still checks the hosted pack.
-2. **Host the JSON pack**: Push your `touched.page/site-rules/v1` pack to a public GitHub repo and copy its `https://raw.githubusercontent.com/...` URL.
-3. **Append your entry to [`registry.json`](./registry.json)**:
+1. Write and test your JSON rule pack in the **[Browser Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator)**, then host it in a public GitHub repository.
+2. Add an entry to [`registry.json`](./registry.json):
 
 ```json
 {
@@ -68,28 +46,31 @@ flowchart LR
 }
 ```
 
-4. **Run the validator locally and open a PR**:
+3. Validate locally and open a pull request:
 
 ```bash
 node scripts/validate-registry.mjs
-# Schema-only without network fetch:
-node scripts/validate-registry.mjs --offline
 ```
+
+## Documentation
+
+- Main site: [https://touched.page](https://touched.page)
+- Extension & site-rule format guide: [Online Guide](https://touched-page.github.io/guide/extension)
 
 ## Ecosystem
 
-| Repository | License | Role | Docs & Tools |
+| Repository | License | What it does | Docs |
 | --- | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | `AGPL-3.0` | Single-user self-hosted Personal Media Library & blog (Reviews + Posts) with `/t/:id` topics, `/mcp`, embedded PGlite / PostgreSQL, and optional [`catalog-edge`](https://github.com/touched-page/catalog-edge) integration | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
-| [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) | `AGPL-3.0` | Standalone Cloudflare Worker for 84-site SSRF-hardened URL metadata extraction (`/v1/extract`), keyless & CJK book federated search, and optional HMAC `catalogSig` signing (zero runtime deps) | [1-Click Deploy](https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge) · [Architecture](https://touched-page.github.io/guide/architecture) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | `AGPL-3.0` | Optional Chrome / Edge (MV3) companion for Cloudflare/login-walled sites & 1-click capture while browsing (`84` verified sources + `v1.2.0` 12-site / 14-rule starter pack with safe circular badges) | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | `AGPL-3.0` | Lightweight Android thin-shell (`touched`) complementing Mobile PWA `/share` & [`catalog-edge`](https://github.com/touched-page/catalog-edge) with `ACTION_SEND`, zero-CORS on-device bridge & native Soft-Nav shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
-| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | `Apache-2.0` | Zero-DB Vercel personal blog (`Me · Posts · Library`) & `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | `Apache-2.0` | Community declarative site-rules registry (`registry.json` + automated ReDoS/badge/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
-| [`touched-page/mcp`](https://github.com/touched-page/mcp) | `Apache-2.0` | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) with 12 safe tools | [MCP Guide](https://touched-page.github.io/guide/mcp) |
-| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | `Apache-2.0` | Official site, manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
-| [`touched-page/.github`](https://github.com/touched-page/.github) | `Apache-2.0` | Organization profile, 9-repo ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | `AGPL-3.0` | Self-hosted personal media library and blog with Docker, RSS, `touched.json`, and built-in MCP | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) |
+| [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) | `AGPL-3.0` | Cloudflare Worker for searching public catalogs and reading work details from pasted links | [1-Click Deploy](https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | `AGPL-3.0` | Optional Chrome and Edge extension for one-click saving and rating while browsing | [Extension Guide](https://touched-page.github.io/guide/extension) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | `AGPL-3.0` | Lightweight Android app (`touched`) with share-to-save from other apps and node switching | [Android Guide](https://touched-page.github.io/guide/android) · [APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | `Apache-2.0` | Customizable Vercel personal blog template and embeddable `<touched-work-card>` widget | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
+| [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | `Apache-2.0` | Community directory of plain-JSON site capture rules for the browser extension | [Submit a Rule](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
+| [`touched-page/mcp`](https://github.com/touched-page/mcp) | `Apache-2.0` | Official MCP server connecting your library and taste profile to Claude, Cursor, and OpenCode | [MCP Guide](https://touched-page.github.io/guide/mcp) |
+| [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | `Apache-2.0` | Official website, guides, open protocol docs, and browser tools | [Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
+| [`touched-page/.github`](https://github.com/touched-page/.github) | `Apache-2.0` | Organization profile and repository directory | [Profile](https://github.com/touched-page) |
 
-## Contributing & License
+## License
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) or file a **Site Rule Request** issue. Released under the [Apache License 2.0](./LICENSE) with [NOTICE](./NOTICE).
+Released under [Apache-2.0](./LICENSE) with [NOTICE](./NOTICE). See [CONTRIBUTING.md](./CONTRIBUTING.md) to contribute.
