@@ -4,11 +4,12 @@
     {
       "id": "touched-community-starter",
       "name": "Touched Community Starter",
-      "description": "Curated capture rules for Letterboxd, MyAnimeList, Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB, Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz.",
+      "description": "Curated capture rules for NeoDB, Letterboxd, MyAnimeList, Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB, Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz.",
       "author": "touched-page",
       "repository": "https://github.com/touched-page/extension",
       "packUrl": "https://raw.githubusercontent.com/touched-page/extension/main/rules/starter.json",
       "sites": [
+        "NeoDB",
         "Letterboxd",
         "MyAnimeList",
         "Goodreads",
@@ -34,7 +35,7 @@
         "cross-media"
       ],
       "license": "AGPL-3.0-only",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }
